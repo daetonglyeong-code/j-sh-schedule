@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J & SH 스케줄 하트표</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --blue-line: #93c5fd;
+      --red: #ef4444;
+      --red-soft: #fee2e2;
+      --red-line: #fca5a5;
+      --green: #10b981;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #f5f7fb 100%);
+      color: var(--text);
+    }
+
+    .app {
+      width: min(520px, 100%);
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 18px 14px 90px;
+    }
+
+    .hero {
+      padding: 18px 4px 10px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.18;
+      letter-spacing: -0.05em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--blue);
+    }
+
+    .dot.online { background: var(--green); }
+    .dot.offline { background: #9ca3af; }
+
+    .mode-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 7px;
+      border-radius: 20px;
+      background: #eef2ff;
+      margin-bottom: 12px;
+    }
+
+    .mode-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 13px 8px;
+      font-size: 15px;
+      font-weight: 950;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .mode-btn.active.j {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .mode-btn.active.sh {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.22);
+    }
+
+    .guide {
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      border-radius: 18px;
+      padding: 13px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .guide b.blue { color: var(--blue); }
+    .guide b.red { color: var(--red); }
+    .guide b.green { color: var(--green); }
+
+    .legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .legend span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
+      border-radius: 15px;
+      font-size: 13px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .legend .j {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-line);
+    }
+
+    .legend .sh {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-line);
+    }
+
+    .legend .empty {
+      background: #f9fafb;
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .date-card {
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 15px;
+      margin: 12px 0;
+      background: #fff;
+    }
+
+    .date-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .date-main {
+      font-size: 17px;
+      font-weight: 950;
+      letter-spacing: -0.03em;
+    }
+
+    .date-sub {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .slot {
+      position: relative;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      background: #f9fafb;
+      color: #374151;
+      border-radius: 16px;
+      padding: 9px 4px;
+      font-size: 13px;
+      font-weight: 950;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
+      overflow: hidden;
+    }
+
+    .slot:active { transform: scale(0.97); }
+
+    .slot.j-available {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border-color: var(--blue-line);
+    }
+
+    .slot.sh-heart {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red-line);
+      box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.12);
+    }
+
+    .slot.disabled {
+      opacity: 0.34;
+      cursor: not-allowed;
+    }
+
+    .heart {
+      display: block;
+      font-size: 17px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: var(--red-soft);
+      color: #b91c1c;
+      border: 1px solid var(--red-line);
+      font-size: 14px;
+      font-weight: 950;
+    }
+
+    .summary-item .left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .empty-state {
+      border: 1px dashed #d1d5db;
+      background: #f9fafb;
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 17px;
+      padding: 13px 10px;
+      font-size: 14px;
+      font-weight: 950;
+      cursor: pointer;
+      background: #111827;
+      color: #fff;
+    }
+
+    .btn.light {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .bottom {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      width: min(492px, calc(100% - 24px));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 23px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .bottom button {
+      border: none;
+      border-radius: 17px;
+      padding: 13px 8px;
+      font-size: 14px;
+      font-weight: 950;
+      background: #f3f4f6;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .bottom button.active {
+      background: #111827;
+      color: #fff;
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(440px, calc(100% - 28px));
+      display: none;
+      background: #111827;
+      color: #fff;
+      border-radius: 17px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+      z-index: 10;
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <main class="app">
+    <section class="hero">
+      <div class="eyebrow">💙 J & SH ❤️</div>
+      <h1>J가 가능한 시간을 표시하면<br />SH가 하트로 고릅니다.</h1>
+    </section>
+
+    <section class="card" id="controlCard">
+      <div class="section-head">
+        <h2>사용자 선택</h2>
+        <span class="badge"><span class="dot offline" id="syncDot"></span><span id="syncLabel">연결 준비 중</span></span>
+      </div>
+
+      <div class="mode-box">
+        <button class="mode-btn j active" id="jMode">J</button>
+        <button class="mode-btn sh" id="shMode">SH</button>
+      </div>
+
+      <div class="guide" id="guideText">
+        <b class="blue">J 모드</b>입니다. J가 가능한 날짜와 시간을 먼저 눌러 파란색으로 표시합니다.
+      </div>
+
+      <div class="legend">
+        <span class="j">J 가능</span>
+        <span class="sh">SH 하트</span>
+        <span class="empty">빈칸</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn light" id="copyLinkBtn">링크 복사</button>
+        <button class="btn" id="resetBtn">전체 초기화</button>
+      </div>
+    </section>
+
+    <section class="card" id="heartCard">
+      <div class="section-head">
+        <h2>SH가 보고 싶은 시간</h2>
+        <span class="badge">❤️ <span id="heartCount">0개</span></span>
+      </div>
+      <div class="summary-list" id="heartList"></div>
+    </section>
+
+    <section class="card" id="scheduleCard">
+      <div class="section-head">
+        <h2>스케줄 표</h2>
+        <span class="badge">14일 표시</span>
+      </div>
+      <div id="calendar"></div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="active" id="goSchedule">스케줄</button>
+    <button id="goHeart">하트 목록</button>
+  </nav>
+
+  <script type="module">
+    // =========================================================
+    // 서로 다른 휴대폰에서 동시에 보려면 아래 firebaseConfig를 채워야 합니다.
+    // Firebase Console → 프로젝트 만들기 → Firestore Database 만들기 → 웹앱 추가
+    // 그 뒤 아래 값들을 실제 값으로 교체하세요.
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyDbJx_x46WIP3dhT-9BP4MTNt4ltZytFAs",
+      authDomain: "j-sh-schedule.firebaseapp.com",
+      projectId: "j-sh-schedule",
+      storageBucket: "j-sh-schedule.firebasestorage.app",
+      messagingSenderId: "858885084666",
+      appId: "1:858885084666:web:b8b011d8d49ca8e0a88043",
+      measurementId: "G-9VB7S93SJV"
+    };
+
+    const ROOM_ID = "j-sh-private-room";
+    const LOCAL_BACKUP_KEY = "j-sh-heart-schedule-backup-v2";
+    const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+    const times = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "18:00", "19:00", "20:00", "21:00"];
+
+    const $ = (id) => document.getElementById(id);
+
+    let mode = "J";
+    let schedule = {};
+    let isOnlineSync = false;
+    let db = null;
+    let roomRef = null;
+    let setDoc = null;
+    let serverTimestamp = null;
+
+    function hasFirebaseConfig() {
+      return firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_") && firebaseConfig.projectId && !firebaseConfig.projectId.includes("YOUR_");
+    }
+
+    async function initOnlineSync() {
+      if (!hasFirebaseConfig()) {
+        schedule = loadBackup();
+        setSyncStatus(false, "오프라인 저장");
+        render();
+        return;
+      }
+
+      try {
+        const appModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js");
+        const firestoreModule = await import("https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js");
+
+        const app = appModule.initializeApp(firebaseConfig);
+        db = firestoreModule.getFirestore(app);
+        setDoc = firestoreModule.setDoc;
+        serverTimestamp = firestoreModule.serverTimestamp;
+        roomRef = firestoreModule.doc(db, "privateSchedules", ROOM_ID);
+
+        const firstSnap = await firestoreModule.getDoc(roomRef);
+        if (!firstSnap.exists()) {
+          await setDoc(roomRef, {
+            schedule: {},
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        firestoreModule.onSnapshot(roomRef, (snapshot) => {
+          const data = snapshot.data() || {};
+          schedule = data.schedule || {};
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(schedule));
+          setSyncStatus(true, "실시간 연결");
+          render();
+        }, () => {
+          schedule = loadBackup();
+          setSyncStatus(false, "연결 끊김");
+          render();
+        });
+
+        isOnlineSync = true;
+      } catch (error) {
+        console.error(error);
+        schedule = loadBackup();
+        setSyncStatus(false, "오프라인 저장");
+        render();
+      }
+    }
+
+    function setSyncStatus(online, label) {
+      const dot = $("syncDot");
+      dot.classList.toggle("online", online);
+      dot.classList.toggle("offline", !online);
+      $("syncLabel").textContent = label;
+    }
+
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function getDates() {
+      const list = [];
+      const today = new Date();
+
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() + i);
+
+        const key = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        list.push({
+          key,
+          label: `${d.getMonth() + 1}/${d.getDate()}`,
+          weekday: weekdays[d.getDay()],
+          today: i === 0
+        });
+      }
+
+      return list;
+    }
+
+    function makeKey(dateKey, time) {
+      return `${dateKey}|${time}`;
+    }
+
+    function loadBackup() {
+      const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+      if (!raw) return {};
+
+      try {
+        return JSON.parse(raw);
+      } catch {
+        return {};
+      }
+    }
+
+    async function saveSchedule(showMessage = false) {
+      localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(schedule));
+
+      if (isOnlineSync && roomRef && setDoc) {
+        await setDoc(roomRef, {
+          schedule,
+          updatedAt: serverTimestamp ? serverTimestamp() : new Date().toISOString()
+        }, { merge: true });
+      }
+
+      if (showMessage) toast("저장되었습니다.");
+    }
+
+    function toast(message) {
+      const el = $("toast");
+      el.textContent = message;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1600);
+    }
+
+    function setMode(nextMode) {
+      mode = nextMode;
+
+      $("jMode").classList.toggle("active", mode === "J");
+      $("shMode").classList.toggle("active", mode === "SH");
+
+      if (mode === "J") {
+        $("guideText").innerHTML = '<b class="blue">J 모드</b>입니다. J가 가능한 날짜와 시간을 먼저 눌러 파란색으로 표시합니다.';
+      } else {
+        $("guideText").innerHTML = '<b class="red">SH 모드</b>입니다. J가 파란색으로 표시한 시간 중 보고 싶은 시간을 누르면 빨간 하트가 뜹니다.';
+      }
+
+      render();
+    }
+
+    async function toggleSlot(dateKey, time) {
+      const key = makeKey(dateKey, time);
+      const current = schedule[key] || { j: false, sh: false };
+
+      if (mode === "J") {
+        current.j = !current.j;
+
+        if (!current.j) {
+          current.sh = false;
+        }
+      }
+
+      if (mode === "SH") {
+        if (!current.j) {
+          toast("J가 가능한 시간만 하트를 누를 수 있어요.");
+          return;
+        }
+
+        current.sh = !current.sh;
+      }
+
+      schedule[key] = current;
+      render();
+
+      try {
+        await saveSchedule(false);
+      } catch (error) {
+        console.error(error);
+        toast("저장 중 오류가 발생했습니다.");
+      }
+    }
+
+    function slotClass(item) {
+      if (item?.sh) return "slot sh-heart";
+      if (item?.j) return "slot j-available";
+      return "slot";
+    }
+
+    function renderCalendar() {
+      const calendar = $("calendar");
+      calendar.innerHTML = "";
+
+      getDates().forEach((date) => {
+        const dateCard = document.createElement("div");
+        dateCard.className = "date-card";
+
+        const head = document.createElement("div");
+        head.className = "date-head";
+        head.innerHTML = `
+          <div class="date-main">${date.label} (${date.weekday})</div>
+          <div class="date-sub">${date.today ? "오늘" : ""}</div>
+        `;
+
+        const slots = document.createElement("div");
+        slots.className = "slots";
+
+        times.forEach((time) => {
+          const key = makeKey(date.key, time);
+          const item = schedule[key] || { j: false, sh: false };
+          const btn = document.createElement("button");
+          btn.className = slotClass(item);
+
+          if (mode === "SH" && !item.j) {
+            btn.classList.add("disabled");
+          }
+
+          btn.innerHTML = item.sh ? `${time}<span class="heart">❤️</span>` : time;
+          btn.addEventListener("click", () => toggleSlot(date.key, time));
+          slots.appendChild(btn);
+        });
+
+        dateCard.appendChild(head);
+        dateCard.appendChild(slots);
+        calendar.appendChild(dateCard);
+      });
+    }
+
+    function formatDate(dateKey) {
+      const [y, m, d] = dateKey.split("-").map(Number);
+      const date = new Date(y, m - 1, d);
+      return `${m}/${d}(${weekdays[date.getDay()]})`;
+    }
+
+    function renderHeartList() {
+      const list = Object.entries(schedule)
+        .filter(([, value]) => value.j && value.sh)
+        .sort(([a], [b]) => a.localeCompare(b));
+
+      $("heartCount").textContent = `${list.length}개`;
+      const heartList = $("heartList");
+      heartList.innerHTML = "";
+
+      if (list.length === 0) {
+        heartList.innerHTML = `
+          <div class="empty-state">
+            아직 SH가 하트를 누른 시간이 없습니다.<br />
+            J가 먼저 가능한 시간을 표시한 뒤, SH가 보고 싶은 시간을 선택하면 여기에 정리됩니다.
+          </div>
+        `;
+        return;
+      }
+
+      list.forEach(([key]) => {
+        const [dateKey, time] = key.split("|");
+        const item = document.createElement("div");
+        item.className = "summary-item";
+        item.innerHTML = `
+          <span class="left"><span>❤️</span><span>${formatDate(dateKey)}</span></span>
+          <span>${time}</span>
+        `;
+        heartList.appendChild(item);
+      });
+    }
+
+    function render() {
+      renderCalendar();
+      renderHeartList();
+    }
+
+    $("jMode").addEventListener("click", () => setMode("J"));
+    $("shMode").addEventListener("click", () => setMode("SH"));
+
+    $("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toast("링크가 복사되었습니다.");
+      } catch {
+        toast("주소창의 링크를 복사해주세요.");
+      }
+    });
+
+    $("resetBtn").addEventListener("click", async () => {
+      const ok = confirm("표시된 J 가능 시간과 SH 하트를 모두 지울까요?");
+      if (!ok) return;
+
+      schedule = {};
+      render();
+
+      try {
+        await saveSchedule(false);
+        toast("전체 초기화되었습니다.");
+      } catch (error) {
+        console.error(error);
+        toast("초기화 저장 중 오류가 발생했습니다.");
+      }
+    });
+
+    $("goSchedule").addEventListener("click", () => {
+      window.scrollTo({ top: $("scheduleCard").offsetTop - 12, behavior: "smooth" });
+      $("goSchedule").classList.add("active");
+      $("goHeart").classList.remove("active");
+    });
+
+    $("goHeart").addEventListener("click", () => {
+      window.scrollTo({ top: $("heartCard").offsetTop - 12, behavior: "smooth" });
+      $("goHeart").classList.add("active");
+      $("goSchedule").classList.remove("active");
+    });
+
+    render();
+    initOnlineSync();
+  </script>
+</body>
+</html>
